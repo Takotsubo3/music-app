@@ -60,7 +60,7 @@
 
 <script>
     import { Link, router } from '@inertiajs/vue3';
-    import { DEFAULT_TRACK_IMAGE, trackImageUrl } from '@/trackImage';
+    import { DEFAULT_TRACK_IMAGE, trackImageUrl } from '@/trackMedia';
 
     export default {
         name: 'Track',

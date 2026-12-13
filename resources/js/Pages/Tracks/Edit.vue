@@ -75,7 +75,7 @@
 <script>
     import { Link } from '@inertiajs/vue3';
     import MusicLayout from '@/Layouts/MusicLayout.vue';
-    import { DEFAULT_TRACK_IMAGE, trackImageUrl } from '@/trackImage';
+    import { DEFAULT_TRACK_IMAGE, trackImageUrl } from '@/trackMedia';
 
     export default {
         name: 'Edit',
