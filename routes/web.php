@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApiKeyController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PlaylistController;
 use App\Http\Controllers\TrackController;
@@ -16,6 +17,8 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
     })->name('dashboard');
 
     Route::resource('playlists', PlaylistController::class);
+
+    Route::resource('api-keys', ApiKeyController::class)->except(['show']);
 
     Route::middleware(IsAdmin::class)->group(function () {
         Route::prefix('tracks')->name('tracks.')->group(function () {
