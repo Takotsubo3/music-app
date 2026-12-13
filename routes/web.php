@@ -18,6 +18,8 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
 
     Route::resource('playlists', PlaylistController::class);
 
+    Route::get('api-keys/test', [ApiKeyController::class, 'test'])->name('api-keys.test');
+
     Route::resource('api-keys', ApiKeyController::class)->except(['show']);
 
     Route::middleware(IsAdmin::class)->group(function () {

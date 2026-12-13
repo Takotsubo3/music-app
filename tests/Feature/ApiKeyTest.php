@@ -96,3 +96,9 @@ test('the playlists api route returns the users playlists with tracks', function
         ->assertJsonPath('0.title', 'Mes musiques')
         ->assertJsonPath('0.tracks.0.title', $track->title);
 });
+
+test('users can open the api key tester', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->get(route('api-keys.test'))->assertOk();
+});

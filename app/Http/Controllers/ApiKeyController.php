@@ -31,6 +31,14 @@ class ApiKeyController extends Controller
     }
 
     /**
+     * Show the API tester page.
+     */
+    public function test()
+    {
+        return Inertia::render('ApiKeys/Test');
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)

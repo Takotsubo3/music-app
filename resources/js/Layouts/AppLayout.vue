@@ -51,6 +51,12 @@ const logout = () => {
                                 <NavLink :href="route('dashboard')" :active="route().current('dashboard')">
                                     Dashboard
                                 </NavLink>
+                                <NavLink :href="route('api-keys.index')" :active="route().current('api-keys.*') && ! route().current('api-keys.test')">
+                                    Clés API
+                                </NavLink>
+                                <NavLink :href="route('api-keys.test')" :active="route().current('api-keys.test')">
+                                    Tester l'API
+                                </NavLink>
                             </div>
                         </div>
 
@@ -193,6 +199,12 @@ const logout = () => {
                     <div class="pt-2 pb-3 space-y-1">
                         <ResponsiveNavLink :href="route('dashboard')" :active="route().current('dashboard')">
                             Dashboard
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('api-keys.index')" :active="route().current('api-keys.*') && ! route().current('api-keys.test')">
+                            Clés API
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('api-keys.test')" :active="route().current('api-keys.test')">
+                            Tester l'API
                         </ResponsiveNavLink>
                     </div>
 
