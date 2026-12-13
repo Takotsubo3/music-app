@@ -22,7 +22,7 @@ class TrackFactory extends Factory
             'uuid' => 'trk-'.Str::uuid(),
             'title' => fake()->sentence(3),
             'artist' => fake()->name(),
-            'music' => 'tracks/musics/test.mp3',
+            'music' => 'music/Men I Trust - I hope to be around.mp3',
             'image' => null,
             'display' => fake()->boolean(90),
             'plays_count' => fake()->numberBetween(0, 10000),

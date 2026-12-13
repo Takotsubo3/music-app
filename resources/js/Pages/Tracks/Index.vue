@@ -140,7 +140,7 @@
     import MusicLayout from '@/Layouts/MusicLayout.vue';
     import Track from '@/Components/Track.vue';
     import { Link } from '@inertiajs/vue3';
-    import { DEFAULT_TRACK_IMAGE, trackImageUrl } from '@/trackImage';
+    import { DEFAULT_TRACK_IMAGE, trackImageUrl, trackMusicUrl } from '@/trackMedia';
 
     export default {
         name: 'Index',
@@ -209,7 +209,7 @@
 
                 this.stop();
 
-                const audio = markRaw(new Audio(`/storage/${track.music}`));
+                const audio = markRaw(new Audio(trackMusicUrl(track)));
 
                 audio.addEventListener('play', () => {
                     if (this.audio !== audio) {

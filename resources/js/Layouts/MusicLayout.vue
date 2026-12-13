@@ -24,6 +24,20 @@
                             :class="navLinkClass('playlists.*')"
                             :aria-current="route().current('playlists.*') ? 'page' : undefined"
                         >Mes playlists</Link>
+                        <Link
+                            v-if="$page.props.auth.user"
+                            :href="route('api-keys.index')"
+                            class="rounded-md px-2 py-1.5 text-sm font-medium transition sm:px-3 sm:py-2"
+                            :class="navLinkClass('api-keys.*', 'api-keys.test')"
+                            :aria-current="route().current('api-keys.*') && ! route().current('api-keys.test') ? 'page' : undefined"
+                        >Clés API</Link>
+                        <Link
+                            v-if="$page.props.auth.user"
+                            :href="route('api-keys.test')"
+                            class="hidden rounded-md px-2 py-1.5 text-sm font-medium transition sm:block sm:px-3 sm:py-2"
+                            :class="navLinkClass('api-keys.test')"
+                            :aria-current="route().current('api-keys.test') ? 'page' : undefined"
+                        >Tester l'API</Link>
                     </div>
                 </div>
 
@@ -108,8 +122,11 @@
             },
         },
         methods: {
-            navLinkClass(pattern) {
-                return this.route().current(pattern)
+            navLinkClass(pattern, exclude = null) {
+                const isActive = this.route().current(pattern)
+                    && (! exclude || ! this.route().current(exclude));
+
+                return isActive
                     ? 'bg-gray-900 text-white'
                     : 'text-gray-300 hover:bg-gray-700 hover:text-white';
             },
