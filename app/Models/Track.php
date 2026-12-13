@@ -4,10 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Override;
 
 class Track extends Model
 {
     use HasFactory;
+
+    #[Override]
+    public function getRouteKeyName()
+    {
+        return 'uuid';
+    }
 
     protected $fillable = [
         'uuid',
@@ -19,8 +27,8 @@ class Track extends Model
         'plays_count',
     ];
 
-    public function getRouteKeyName(): string
+    public function playlists(): BelongsToMany
     {
-        return 'uuid';
+        return $this->belongsToMany(Playlist::class)->withPivot('plays_count')->withTimestamps();
     }
 }

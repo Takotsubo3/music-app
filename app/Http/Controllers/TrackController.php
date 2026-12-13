@@ -3,16 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\Track;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
-use Inertia\Response;
 
 class TrackController extends Controller
 {
-    public function index(): Response
+    public function index()
     {
-        $tracks = Track::where('display', true)
-            ->orderBy('created_at', 'desc')
-            ->get();
+        $tracks = Track::where('display', true)->orderBy('created_at', 'DESC')->get();
 
         return Inertia::render('Tracks/Index', [
             'tracks' => $tracks,
@@ -20,41 +19,62 @@ class TrackController extends Controller
     }
 
     public function create()
-{
-    return Inertia::render('Tracks/Create');
-}
+    {
+        return Inertia::render('Tracks/Create');
+    }
 
-//create
-public function store(Request $request)
-{
-    $validated = $request->validate([
-        'title' => ['required', 'string', 'max:255'],
-        'artist' => ['required', 'string', 'min:2', 'max:255'],
-    ]);
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'artist' => ['required', 'string', 'min:2', 'max:255'],
+            'music' => ['required', 'file', 'mimes:mp3,wav', 'max:1000'],
+            'image' => ['required', 'file', 'image', 'max:1000'],
+        ]);
 
-    Track::create($validated);
+        $uuid = 'trk-'.Str::uuid();
 
-    return redirect()->route('tracks.index');
-}
+        $musicExtension = $request->music->extension();
+        $imageExtension = $request->image->extension();
+        $musicPath = $request->file('music')->storeAs('tracks/musics', $uuid.'.'.$musicExtension);
+        $imagePath = $request->file('image')->storeAs('tracks/images', $uuid.'.'.$imageExtension);
 
-//update
-public function update(Request $request, Track $track)
-{
-    $validated = $request->validate([
-        'title' => ['required', 'string', 'max:255'],
-        'artist' => ['required', 'string', 'min:2', 'max:255'],
-    ]);
+        Track::create([
+            'uuid' => $uuid,
+            'title' => $request->title,
+            'artist' => $request->artist,
+            'music' => $musicPath,
+            'image' => $imagePath,
+        ]);
 
-    $track->update($validated);
+        return redirect()->route('tracks.index')->with('success', 'La musique a été créée.');
+    }
 
-    return redirect()->route('tracks.index');
-}
+    public function edit(Track $track)
+    {
+        return Inertia::render('Tracks/Edit', [
+            'track' => $track,
+        ]);
+    }
 
-//delete
-public function destroy(Track $track)
-{
-    $track->delete();
+    public function update(Request $request, Track $track)
+    {
+        $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'artist' => ['required', 'string', 'min:2', 'max:255'],
+        ]);
 
-    return redirect()->back();
-}
+        $track->title = $request->title;
+        $track->artist = $request->artist;
+        $track->save();
+
+        return redirect()->route('tracks.index')->with('success', 'La musique a été modifiée.');
+    }
+
+    public function destroy(Track $track)
+    {
+        $track->delete();
+
+        return redirect()->back()->with('success', 'La musique a été supprimée.');
+    }
 }
