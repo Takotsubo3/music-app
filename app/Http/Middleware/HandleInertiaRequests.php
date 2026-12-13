@@ -37,7 +37,10 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            //
+            'isAdmin' => $request->user()?->admin,
+            'flash' => [
+                'success' => $request->session()->get('success'),
+            ],
         ];
     }
 }
